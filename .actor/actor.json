@@ -1,0 +1,17 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "ai-exposure-scanner",
+    "title": "AI Exposure Scanner: Public Secrets, Files & AI-Crawler Policy",
+    "description": "Passive scan of what your public footprint exposes to AI systems and the open web: leaked secrets in public GitHub repos, exposed sensitive files, AI-crawler policy, data-exposure hints, security headers and SPF/DMARC. A scored report with fixes. Scan only domains/orgs you own.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": { "templateId": "ts-empty", "generatedBy": "Grok Bot" },
+    "defaultRunOptions": { "build": "latest", "memoryMbytes": 512, "timeoutSecs": 3600 },
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": { "dataset": "./dataset_schema.json" },
+    "dockerfile": "./Dockerfile"
+}

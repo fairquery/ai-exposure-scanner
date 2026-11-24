@@ -1,0 +1,9 @@
+2026-10-18T04:03:50.691Z ACTOR: Pulling container image of build RUphBjYmQgjoeUSm0 from registry.
+2026-10-18T04:03:50.694Z ACTOR: Creating container.
+2026-10-18T04:03:50.760Z ACTOR: Starting container.
+2026-10-18T04:03:50.762Z ACTOR: Running under "LIMITED_PERMISSIONS".
+2026-10-18T04:03:51.275Z INFO  System info {"apifyVersion":"3.7.2","apifyClientVersion":"2.25.0","crawleeVersion":"3.18.2","osType":"Linux","nodeVersion":"v22.23.3"}
+2026-10-18T04:03:51.516Z INFO  Scanning domain getfairquery.com
+2026-10-18T04:04:33.356Z INFO  GitHub fairquery: scanning 14 public repo(s) (unauthenticated: 60 API requests/hour limit)
+2026-10-18T04:06:06.082Z INFO  Scan complete: score 61/100 (D); 11 finding(s), 11 charged.
+2026-10-18T04:06:06.084Z INFO  [Status message]: Score 61/100 (D); 11 findings across 1 domain(s) and 1 GitHub org(s).

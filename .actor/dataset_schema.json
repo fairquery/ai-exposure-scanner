@@ -1,0 +1,21 @@
+{
+    "actorSpecification": 1,
+    "views": {
+        "findings": {
+            "title": "Findings",
+            "transformation": { "fields": ["category", "severity", "kind", "title", "location", "confidence", "recommendation"] },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "category": { "label": "Category" },
+                    "severity": { "label": "Severity" },
+                    "kind": { "label": "Kind" },
+                    "title": { "label": "Finding" },
+                    "location": { "label": "Where" },
+                    "confidence": { "label": "Confidence" },
+                    "recommendation": { "label": "Fix" }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,406 @@
+[
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "headers",
+  "kind": "missing_security_headers",
+  "severity": "medium",
+  "title": "5 security header(s) missing",
+  "detail": "The homepage response is missing: strict-transport-security, content-security-policy, x-content-type-options, x-frame-options, referrer-policy.",
+  "location": "https://getfairquery.com",
+  "recommendation": "Add HSTS: Strict-Transport-Security: max-age=31536000; includeSubDomains. Add a Content-Security-Policy to limit script/style sources. Add X-Content-Type-Options: nosniff. Add X-Frame-Options: DENY or a CSP frame-ancestors directive to prevent clickjacking. Add a Referrer-Policy (e.g. strict-origin-when-cross-origin).",
+  "meta": {
+   "missing": [
+    "strict-transport-security",
+    "content-security-policy",
+    "x-content-type-options",
+    "x-frame-options",
+    "referrer-policy"
+   ],
+   "present": [],
+   "domain": "getfairquery.com"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "data_exposure",
+  "kind": "emails_on_page",
+  "severity": "low",
+  "title": "1 email address(es) exposed on the homepage",
+  "detail": "1 email(s) are in the page text, including 1 that look personal (not role-based). Public emails are easily harvested by scrapers and AI crawlers for spam/phishing.",
+  "location": "https://getfairquery.com",
+  "evidence": "[private address removed 2026-10-21]",
+  "recommendation": "Use contact forms or role-based addresses where possible; obfuscate or avoid publishing personal emails in page source.",
+  "meta": {
+   "email_count": 1,
+   "personal_like": 1,
+   "domain": "getfairquery.com"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "ai_policy",
+  "kind": "ai_training_crawlers",
+  "severity": "medium",
+  "title": "13 AI training crawler(s) are allowed by robots.txt",
+  "detail": "robots.txt is present. Training-capable bots currently allowed: GPTBot, ClaudeBot, anthropic-ai, Google-Extended, GoogleOther, Applebot-Extended, Bytespider, CCBot, Amazonbot, Meta-ExternalAgent, cohere-ai, Diffbot, Timpibot.",
+  "location": "https://getfairquery.com/robots.txt",
+  "recommendation": "If you do not want your content used for AI model training, add Disallow rules for GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider and similar, and consider a TDM Reservation / noai meta tag. This is a policy signal, not an enforcement mechanism.",
+  "meta": {
+   "allowed_trainers": [
+    "GPTBot",
+    "ClaudeBot",
+    "anthropic-ai",
+    "Google-Extended",
+    "GoogleOther",
+    "Applebot-Extended",
+    "Bytespider",
+    "CCBot",
+    "Amazonbot",
+    "Meta-ExternalAgent",
+    "cohere-ai",
+    "Diffbot",
+    "Timpibot"
+   ],
+   "domain": "getfairquery.com"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "ai_policy",
+  "kind": "no_tdm_reservation",
+  "severity": "info",
+  "title": "No TDM/noai signal on the homepage",
+  "detail": "The homepage has no noai/noimageai meta tag or TDM-Reservation signal. These express a preference against text-and-data-mining; they are advisory.",
+  "location": "https://getfairquery.com",
+  "recommendation": "Optional: add a TDM Reservation header/meta or a noai meta tag if you want to signal opt-out of AI mining.",
+  "meta": {
+   "domain": "getfairquery.com"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "email_auth",
+  "kind": "spf_missing",
+  "severity": "medium",
+  "title": "No SPF record",
+  "detail": "getfairquery.com has no v=spf1 TXT record, so receivers cannot tell which servers may send mail as this domain. This eases spoofing.",
+  "location": "TXT getfairquery.com",
+  "recommendation": "Publish an SPF record listing your sending servers and end it with -all (or ~all).",
+  "meta": {
+   "domain": "getfairquery.com"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "email_auth",
+  "kind": "dmarc_missing",
+  "severity": "medium",
+  "title": "No DMARC record",
+  "detail": "getfairquery.com has no _dmarc TXT record, so there is no policy telling receivers what to do with spoofed mail.",
+  "location": "TXT _dmarc.getfairquery.com",
+  "recommendation": "Publish a DMARC record, starting at p=none with rua reporting and tightening to p=quarantine or p=reject.",
+  "meta": {
+   "domain": "getfairquery.com"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/llm-data-guard-pii-secrets",
+  "detail": "A string matching AWS Access Key ID is committed at .actor/README.md:66. It looks like a test/placeholder value. The value is shown redacted only. This exact value appears 5 times in the repo.",
+  "location": "https://github.com/fairquery/llm-data-guard-pii-secrets/blob/main/.actor/README.md#L66",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/llm-data-guard-pii-secrets",
+   "path": ".actor/README.md",
+   "line": 66,
+   "occurrences": 5,
+   "also": [
+    ".actor/input_schema.json:14",
+    "README.md:66",
+    "mcp/src/index.ts:33",
+    "test/main.test.ts:14"
+   ]
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "generic-secret-assignment",
+  "severity": "low",
+  "title": "Hard-coded password/secret assignment in public repo fairquery/llm-data-guard-pii-secrets",
+  "detail": "A string matching Hard-coded password/secret assignment is committed at test/main.test.ts:15. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/llm-data-guard-pii-secrets/blob/main/test/main.test.ts#L15",
+  "evidence": "generic-secret-assignment: Zx********d1 (len 21)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/llm-data-guard-pii-secrets",
+   "path": "test/main.test.ts",
+   "line": 15,
+   "occurrences": 1
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "generic-secret-assignment",
+  "severity": "low",
+  "title": "Hard-coded password/secret assignment in public repo fairquery/email-validator-mx-disposable",
+  "detail": "A string matching Hard-coded password/secret assignment is committed at test/v2.test.ts:352. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/email-validator-mx-disposable/blob/main/test/v2.test.ts#L352",
+  "evidence": "generic-secret-assignment: SE********90 (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/email-validator-mx-disposable",
+   "path": "test/v2.test.ts",
+   "line": 352,
+   "occurrences": 1
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery-agent-trust-mcp",
+  "detail": "A string matching AWS Access Key ID is committed at src/server.ts:64. It looks like a test/placeholder value. The value is shown redacted only. This exact value appears 3 times in the repo.",
+  "location": "https://github.com/fairquery/fairquery-agent-trust-mcp/blob/main/src/server.ts#L64",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery-agent-trust-mcp",
+   "path": "src/server.ts",
+   "line": 64,
+   "occurrences": 3,
+   "also": [
+    "src/server.ts:139",
+    "src/server.ts:206"
+   ]
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery.github.io",
+  "detail": "A string matching AWS Access Key ID is committed at llms-full.txt:2182. It looks like a test/placeholder value. The value is shown redacted only. This exact value appears 5 times in the repo.",
+  "location": "https://github.com/fairquery/fairquery.github.io/blob/main/llms-full.txt#L2182",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery.github.io",
+   "path": "llms-full.txt",
+   "line": 2182,
+   "occurrences": 5,
+   "also": [
+    "llms-full.txt:2205",
+    "llms-full.txt:2310",
+    "llms-full.txt:3059",
+    "llms-full.txt:3070"
+   ]
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T04:11:30.915Z",
+  "type": "summary",
+  "status": "ok",
+  "authorized": true,
+  "overall_score": 61,
+  "grade": "D",
+  "category_scores": {
+   "secrets": 96,
+   "exposed_files": 100,
+   "ai_policy": 92,
+   "data_exposure": 97,
+   "headers": 92,
+   "email_auth": 84
+  },
+  "findings_total": 11,
+  "findings_charged": 11,
+  "findings_by_severity": {
+   "info": 1,
+   "low": 6,
+   "medium": 4,
+   "high": 0,
+   "critical": 0
+  },
+  "domains": [
+   {
+    "domain": "getfairquery.com",
+    "reachable": true,
+    "findings": 6,
+    "ai_policy": {
+     "robots_present": true,
+     "ai_txt": false,
+     "llms_txt": true,
+     "tdm_noai_meta": false,
+     "bots": [
+      {
+       "ua": "GPTBot",
+       "vendor": "OpenAI",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "OAI-SearchBot",
+       "vendor": "OpenAI",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "ChatGPT-User",
+       "vendor": "OpenAI",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "ClaudeBot",
+       "vendor": "Anthropic",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Claude-Web",
+       "vendor": "Anthropic",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "anthropic-ai",
+       "vendor": "Anthropic",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Google-Extended",
+       "vendor": "Google",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "GoogleOther",
+       "vendor": "Google",
+       "purpose": "both",
+       "allowed": true
+      },
+      {
+       "ua": "Applebot-Extended",
+       "vendor": "Apple",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Bytespider",
+       "vendor": "ByteDance",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "CCBot",
+       "vendor": "Common Crawl",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "PerplexityBot",
+       "vendor": "Perplexity",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "Perplexity-User",
+       "vendor": "Perplexity",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "Amazonbot",
+       "vendor": "Amazon",
+       "purpose": "both",
+       "allowed": true
+      },
+      {
+       "ua": "Meta-ExternalAgent",
+       "vendor": "Meta",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "cohere-ai",
+       "vendor": "Cohere",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Diffbot",
+       "vendor": "Diffbot",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Timpibot",
+       "vendor": "Timpi",
+       "purpose": "train",
+       "allowed": true
+      }
+     ]
+    },
+    "email_auth": {
+     "spf": null,
+     "dmarc": null
+    },
+    "notes": []
+   }
+  ],
+  "github_orgs": [
+   {
+    "org": "fairquery",
+    "repos_found": 15,
+    "repos_scanned": 15,
+    "findings": 5
+   }
+  ],
+  "requests": 447,
+  "bytes_downloaded": 3405766,
+  "events": {
+   "domain-scanned": 1,
+   "finding-reported": 11,
+   "repo-scanned": 15
+  },
+  "event_charges_usd_at_list_price": 0.1184,
+  "disclaimer": "Passive public-footprint scan. Not a penetration test and not a guarantee that the target is secure. No \"AI-safe\" certification is implied.",
+  "duration_secs": 144.6
+ }
+]

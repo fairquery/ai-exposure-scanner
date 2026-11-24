@@ -1,0 +1,15 @@
+# getfairquery.com
+  ok      /.env (404)
+  ok      /.git/config (404)
+  ok      /config.json (404)
+  ok      /backup.sql (404)
+  ok      /phpinfo.php (404)
+  ok      /openapi.json (404)
+  ok      /swagger.json (404)
+  AI crawlers allowed on / by robots.txt:
+    GPTBot: allowed
+    ClaudeBot: allowed
+    Google-Extended: allowed
+    CCBot: allowed
+    PerplexityBot: allowed
+    Bytespider: allowed

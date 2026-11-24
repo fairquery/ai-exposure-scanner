@@ -1,0 +1,11 @@
+{
+ "authorizedToScan": true,
+ "domains": [
+  "getfairquery.com"
+ ],
+ "githubOrgs": [
+  "fairquery"
+ ],
+ "maxRepos": 50,
+ "minSeverity": "info"
+}

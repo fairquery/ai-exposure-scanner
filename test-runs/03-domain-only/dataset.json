@@ -1,0 +1,283 @@
+[
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T03:07:16.173Z",
+  "type": "finding",
+  "category": "headers",
+  "kind": "missing_security_headers",
+  "severity": "medium",
+  "title": "4 security header(s) missing",
+  "detail": "The homepage response is missing: content-security-policy, x-content-type-options, x-frame-options, referrer-policy.",
+  "location": "https://fairquery.github.io",
+  "recommendation": "Add a Content-Security-Policy to limit script/style sources. Add X-Content-Type-Options: nosniff. Add X-Frame-Options: DENY or a CSP frame-ancestors directive to prevent clickjacking. Add a Referrer-Policy (e.g. strict-origin-when-cross-origin).",
+  "meta": {
+   "missing": [
+    "content-security-policy",
+    "x-content-type-options",
+    "x-frame-options",
+    "referrer-policy"
+   ],
+   "present": [
+    "strict-transport-security"
+   ],
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T03:07:16.173Z",
+  "type": "finding",
+  "category": "data_exposure",
+  "kind": "emails_on_page",
+  "severity": "low",
+  "title": "1 email address(es) exposed on the homepage",
+  "detail": "1 email(s) are in the page text, including 1 that look personal (not role-based). Public emails are easily harvested by scrapers and AI crawlers for spam/phishing.",
+  "location": "https://fairquery.github.io",
+  "evidence": "[private address removed 2026-10-21]",
+  "recommendation": "Use contact forms or role-based addresses where possible; obfuscate or avoid publishing personal emails in page source.",
+  "meta": {
+   "email_count": 1,
+   "personal_like": 1,
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T03:07:16.173Z",
+  "type": "finding",
+  "category": "ai_policy",
+  "kind": "ai_training_crawlers",
+  "severity": "medium",
+  "title": "13 AI training crawler(s) are allowed by robots.txt",
+  "detail": "robots.txt is present. Training-capable bots currently allowed: GPTBot, ClaudeBot, anthropic-ai, Google-Extended, GoogleOther, Applebot-Extended, Bytespider, CCBot, Amazonbot, Meta-ExternalAgent, cohere-ai, Diffbot, Timpibot.",
+  "location": "https://fairquery.github.io/robots.txt",
+  "recommendation": "If you do not want your content used for AI model training, add Disallow rules for GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider and similar, and consider a TDM Reservation / noai meta tag. This is a policy signal, not an enforcement mechanism.",
+  "meta": {
+   "allowed_trainers": [
+    "GPTBot",
+    "ClaudeBot",
+    "anthropic-ai",
+    "Google-Extended",
+    "GoogleOther",
+    "Applebot-Extended",
+    "Bytespider",
+    "CCBot",
+    "Amazonbot",
+    "Meta-ExternalAgent",
+    "cohere-ai",
+    "Diffbot",
+    "Timpibot"
+   ],
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T03:07:16.173Z",
+  "type": "finding",
+  "category": "ai_policy",
+  "kind": "no_tdm_reservation",
+  "severity": "info",
+  "title": "No TDM/noai signal on the homepage",
+  "detail": "The homepage has no noai/noimageai meta tag or TDM-Reservation signal. These express a preference against text-and-data-mining; they are advisory.",
+  "location": "https://fairquery.github.io",
+  "recommendation": "Optional: add a TDM Reservation header/meta or a noai meta tag if you want to signal opt-out of AI mining.",
+  "meta": {
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T03:07:16.173Z",
+  "type": "finding",
+  "category": "email_auth",
+  "kind": "spf_missing",
+  "severity": "medium",
+  "title": "No SPF record",
+  "detail": "fairquery.github.io has no v=spf1 TXT record, so receivers cannot tell which servers may send mail as this domain. This eases spoofing.",
+  "location": "TXT fairquery.github.io",
+  "recommendation": "Publish an SPF record listing your sending servers and end it with -all (or ~all).",
+  "meta": {
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T03:07:16.173Z",
+  "type": "finding",
+  "category": "email_auth",
+  "kind": "dmarc_missing",
+  "severity": "medium",
+  "title": "No DMARC record",
+  "detail": "fairquery.github.io has no _dmarc TXT record, so there is no policy telling receivers what to do with spoofed mail.",
+  "location": "TXT _dmarc.fairquery.github.io",
+  "recommendation": "Publish a DMARC record, starting at p=none with rua reporting and tightening to p=quarantine or p=reject.",
+  "meta": {
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T03:07:16.173Z",
+  "type": "summary",
+  "status": "ok",
+  "authorized": true,
+  "overall_score": 65,
+  "grade": "D",
+  "category_scores": {
+   "secrets": 100,
+   "exposed_files": 100,
+   "ai_policy": 92,
+   "data_exposure": 97,
+   "headers": 92,
+   "email_auth": 84
+  },
+  "findings_total": 6,
+  "findings_charged": 6,
+  "findings_by_severity": {
+   "info": 1,
+   "low": 1,
+   "medium": 4,
+   "high": 0,
+   "critical": 0
+  },
+  "domains": [
+   {
+    "domain": "fairquery.github.io",
+    "reachable": true,
+    "findings": 6,
+    "ai_policy": {
+     "robots_present": true,
+     "ai_txt": false,
+     "llms_txt": true,
+     "tdm_noai_meta": false,
+     "bots": [
+      {
+       "ua": "GPTBot",
+       "vendor": "OpenAI",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "OAI-SearchBot",
+       "vendor": "OpenAI",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "ChatGPT-User",
+       "vendor": "OpenAI",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "ClaudeBot",
+       "vendor": "Anthropic",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Claude-Web",
+       "vendor": "Anthropic",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "anthropic-ai",
+       "vendor": "Anthropic",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Google-Extended",
+       "vendor": "Google",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "GoogleOther",
+       "vendor": "Google",
+       "purpose": "both",
+       "allowed": true
+      },
+      {
+       "ua": "Applebot-Extended",
+       "vendor": "Apple",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Bytespider",
+       "vendor": "ByteDance",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "CCBot",
+       "vendor": "Common Crawl",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "PerplexityBot",
+       "vendor": "Perplexity",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "Perplexity-User",
+       "vendor": "Perplexity",
+       "purpose": "search",
+       "allowed": true
+      },
+      {
+       "ua": "Amazonbot",
+       "vendor": "Amazon",
+       "purpose": "both",
+       "allowed": true
+      },
+      {
+       "ua": "Meta-ExternalAgent",
+       "vendor": "Meta",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "cohere-ai",
+       "vendor": "Cohere",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Diffbot",
+       "vendor": "Diffbot",
+       "purpose": "train",
+       "allowed": true
+      },
+      {
+       "ua": "Timpibot",
+       "vendor": "Timpi",
+       "purpose": "train",
+       "allowed": true
+      }
+     ]
+    },
+    "email_auth": {
+     "spf": null,
+     "dmarc": null
+    },
+    "notes": []
+   }
+  ],
+  "github_orgs": [],
+  "requests": 21,
+  "bytes_downloaded": 131957,
+  "events": {
+   "domain-scanned": 1,
+   "finding-reported": 6
+  },
+  "event_charges_usd_at_list_price": 0.0504,
+  "disclaimer": "Passive public-footprint scan. Not a penetration test and not a guarantee that the target is secure. No \"AI-safe\" certification is implied.",
+  "duration_secs": 40.9
+ }
+]

@@ -1,0 +1,113 @@
+{
+    "title": "AI Exposure Scanner",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "authorizedToScan": {
+            "title": "I own or am authorized to scan these targets",
+            "type": "boolean",
+            "description": "Required to scan. Tick this only if you own the domains and GitHub orgs below, or have explicit permission to scan them. Without it the run stops before sending any request to the targets and nothing is charged. The scan is passive (GET requests and DNS lookups only), but you are responsible for having authorization.",
+            "default": false
+        },
+        "domains": {
+            "title": "Domains to scan",
+            "type": "array",
+            "description": "Your own domains or site URLs, e.g. example.com or https://example.com. The scanner fetches the homepage, robots.txt/ai.txt/llms.txt/security.txt, a short fixed list of well-known sensitive paths (each once), and SPF/DMARC DNS records.",
+            "editor": "stringList",
+            "prefill": [
+                "https://example.com"
+            ]
+        },
+        "githubOrgs": {
+            "title": "GitHub orgs or users to scan",
+            "type": "array",
+            "description": "Your own GitHub organization or user names. The scanner reads only public repositories via the public GitHub API and scans candidate files for committed secrets. Leave empty to skip the GitHub scan (no GitHub requests are made).",
+            "editor": "stringList"
+        },
+        "githubToken": {
+            "title": "GitHub token (optional)",
+            "type": "string",
+            "description": "A GitHub token (classic or fine-grained, read-only/public access is enough) raises the API rate limit from 60 to 5,000 requests/hour. Stored as a secret. Only sent to api.github.com.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "checks": {
+            "title": "Checks to run",
+            "type": "array",
+            "description": "Which categories to run. Default: all.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "secrets",
+                    "exposed_files",
+                    "ai_policy",
+                    "data_exposure",
+                    "headers",
+                    "email_auth"
+                ],
+                "enumTitles": [
+                    "GitHub secrets",
+                    "Exposed files",
+                    "AI-crawler policy",
+                    "Data-exposure hints",
+                    "Security headers",
+                    "Email auth (SPF/DMARC)"
+                ]
+            },
+            "default": [
+                "secrets",
+                "exposed_files",
+                "ai_policy",
+                "data_exposure",
+                "headers",
+                "email_auth"
+            ]
+        },
+        "maxRepos": {
+            "title": "Max repos per org",
+            "type": "integer",
+            "description": "Public repositories scanned per org (newest-pushed first).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 300
+        },
+        "includeForks": {
+            "title": "Include forks",
+            "type": "boolean",
+            "default": false,
+            "description": "Also scan forked repositories (off by default; forks usually mirror upstream code)."
+        },
+        "includeArchived": {
+            "title": "Include archived repos",
+            "type": "boolean",
+            "default": false,
+            "description": "Also scan archived repositories (off by default)."
+        },
+        "minSeverity": {
+            "title": "Minimum severity to report",
+            "type": "string",
+            "description": "Findings below this are not written to the dataset or charged (they still affect the score).",
+            "editor": "select",
+            "enum": [
+                "info",
+                "low",
+                "medium",
+                "high",
+                "critical"
+            ],
+            "default": "info"
+        },
+        "requestDelaySecs": {
+            "title": "Delay between requests to a host (seconds)",
+            "type": "integer",
+            "description": "Minimum gap between requests to the same host. A larger robots.txt Crawl-delay wins.",
+            "default": 2,
+            "minimum": 1,
+            "maximum": 30
+        }
+    },
+    "required": [
+        "authorizedToScan"
+    ]
+}

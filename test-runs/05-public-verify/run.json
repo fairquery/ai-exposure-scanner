@@ -1,0 +1,30 @@
+{
+ "run_id": "ZmL7QFXRmbltkKp8S",
+ "status": "SUCCEEDED",
+ "memory_mb": 512,
+ "usage_usd": 0.0037692076874491238,
+ "compute_units": 0.018835,
+ "run_time_secs": 135.612,
+ "charged_event_counts": {
+  "domain-scanned": 1,
+  "repo-scanned": 14,
+  "finding-reported": 11
+ },
+ "usage": {
+  "ACTOR_COMPUTE_UNITS": 0.0037670000000000004,
+  "DATASET_READS": 0,
+  "DATASET_WRITES": 5.5e-05,
+  "KEY_VALUE_STORE_READS": 5e-06,
+  "KEY_VALUE_STORE_WRITES": 5e-05,
+  "KEY_VALUE_STORE_LISTS": 0,
+  "REQUEST_QUEUE_READS": 0,
+  "REQUEST_QUEUE_WRITES": 0,
+  "DATA_TRANSFER_INTERNAL_GBYTES": 2.9212329536676408e-06,
+  "DATA_TRANSFER_EXTERNAL_GBYTES": 7.66439363360405e-05,
+  "PROXY_RESIDENTIAL_TRANSFER_GBYTES": 0,
+  "PROXY_SERPS": 0,
+  "PROXY_UNBLOCKER_UNITS": 0
+ },
+ "build": "1.0.6",
+ "note": "Public build verification run (pay-per-event live)."
+}

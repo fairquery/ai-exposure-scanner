@@ -1,0 +1,8 @@
+2026-10-18T02:56:47.974Z ACTOR: Pulling container image of build sMXanGz2G19bGkTiq from registry.
+2026-10-18T02:56:49.556Z ACTOR: Creating container.
+2026-10-18T02:56:49.622Z ACTOR: Starting container.
+2026-10-18T02:56:49.623Z ACTOR: Running under "LIMITED_PERMISSIONS".
+2026-10-18T02:56:50.127Z INFO  System info {"apifyVersion":"3.7.2","apifyClientVersion":"2.25.0","crawleeVersion":"3.18.2","osType":"Linux","nodeVersion":"v22.23.3"}
+2026-10-18T02:56:50.250Z INFO  Scanning domain fairquery.github.io
+2026-10-18T02:57:34.920Z INFO  GitHub fairquery: scanning 13 public repo(s) (unauthenticated: 60 API requests/hour limit)
+2026-10-18T03:01:47.844Z ACTOR: The Actor run has reached the timeout of 300 seconds, aborting it. You can increase the timeout in Input > Run options.

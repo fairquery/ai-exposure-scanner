@@ -1,0 +1,50 @@
+<div class="answer"><p><strong>Short answer:</strong> "AI exposure" is mostly plain public exposure. Check four things on the domains and GitHub orgs you own: secrets committed to public repos, sensitive files your web server hands out (<code>/.env</code>, <code>/.git/config</code>, backups, API specs), which AI crawlers your robots.txt lets train on your content, and basic hygiene (security headers, SPF and DMARC). The free Python script below covers the website part in under a minute. For a masked, scored report that also reads your public GitHub repos, the <a href="https://apify.com/fairquery/ai-exposure-scanner">Fairquery AI Exposure Scanner</a> runs on Apify for <strong>$0.039 per domain, $0.0039 per public repo and $0.0019 per finding</strong>. It is passive, and it only runs after you confirm you own the targets or are allowed to scan them.</p></div>
+
+<h2>What "AI exposure" means in practice</h2>
+<p>AI crawlers and the people building on top of language models read the same open web as everyone else. Nobody can certify a site as "AI-safe", and this post won't pretend to. The useful question is narrower: <em>what is already public, and is any of it a mistake?</em> In practice the same few things come up: a key committed to a public repo years ago, a <code>.env</code> or <code>.git</code> directory deployed by accident, a robots.txt nobody wrote with AI crawlers in mind, and missing email-authentication records that make your domain easy to spoof.</p>
+
+<h2>What to check</h2>
+<table><tr><th>Area</th><th>Check</th><th>Why it matters</th></tr>
+<tr><td>Public GitHub repos</td><td>API keys, tokens, private keys and database URLs in committed files</td><td>Anyone can read and clone a public repo, including automated scanners</td></tr>
+<tr><td>Web server</td><td><code>/.env</code>, <code>/.git/config</code>, backups, <code>/config.json</code>, <code>phpinfo</code>, source maps, OpenAPI/Swagger files</td><td>One misplaced file can expose credentials or your whole source tree</td></tr>
+<tr><td>AI-crawler policy</td><td>robots.txt rules per AI bot, <code>ai.txt</code>/<code>llms.txt</code>, <code>noai</code>/TDM meta tags</td><td>Decide on purpose which bots may <em>train</em> on your content and which may only <em>search and answer</em></td></tr>
+<tr><td>Public contact data</td><td>Emails and phone numbers on the homepage, <code>security.txt</code></td><td>Harvested addresses feed spam and phishing; <code>security.txt</code> tells researchers where to report problems</td></tr>
+<tr><td>Hygiene</td><td>HSTS, CSP, X-Frame-Options and friends; SPF and DMARC records</td><td>Cheap fixes against clickjacking and email spoofing</td></tr>
+</table>
+
+<h2>A free, minimal check in Python</h2>
+<p>Run it only on a domain you own. It requests each path <em>once</em> (no brute forcing), counts a file as exposed only if the response also looks like that file (many sites answer 200 for every URL), skips paths your robots.txt disallows, stops on a 403 or 429, prints which AI crawlers robots.txt allows, and looks up SPF and DMARC. It does not read GitHub, mask anything or score anything.</p>
+<pre><code>{{SNIPPET:exposure-free.py}}</code></pre>
+<p>Output for our own domain on 2026-10-18 (the SPF and DMARC lines are left out because the sandbox we ran it in can't do DNS TXT lookups; on a normal machine they print <code>present</code> or <code>MISSING</code>):</p>
+<pre><code>{{SNIPPET:exposure-free-output.txt}}</code></pre>
+
+<h2>The full scan with the Fairquery Actor</h2>
+<p>The Actor does the same website checks more thoroughly (15 fixed paths, source maps referenced by your homepage, security headers, contact data, <code>security.txt</code>, 18 AI crawlers split into training and search bots) and adds the GitHub part: it lists your org's public repos, reads up to 40 likely files per repo (config, env, CI, infrastructure, source) and matches rules for AWS, GitHub, Slack, Google, Stripe, SendGrid, Twilio, OpenAI, Anthropic and npm tokens, JWTs, private keys, database URLs and high-entropy assignments.</p>
+<p>Secrets are <strong>masked at the source</strong>: you get the rule, file, line and a preview such as <code>AK********LE (len 20)</code>, never the full value, plus a <code>likely_valid</code> / <code>likely_test</code> flag. Tick the authorization box, give it your domains and org:</p>
+<pre><code>{{SNIPPET:scanner-input.json}}</code></pre>
+<p>Rows from the verification run on the public build (2026-10-18, our own domain and the <code>fairquery</code> GitHub org; run <code>KF83rd80zNUKoM4oy</code>). The only "secrets" in our 15 repos are AWS's documented example key and test strings in our own test code, correctly flagged low and <code>likely_test</code>:</p>
+<pre><code>{{SNIPPET:scanner-output.json}}</code></pre>
+<p>That run scored 61/100 (D), mostly from four medium findings: 13 AI training crawlers allowed, missing security headers, and no SPF or DMARC record. The last two are worth a second look: our DNS zone changed that day (we had just moved to a custom domain), and public resolvers already returned both records while the platform's resolver did not. DNS checks report what the resolver sees at scan time, so re-run before you act on them. Some of the other findings are deliberate. We <em>want</em> AI assistants to read and cite our guides, so our robots.txt allows those crawlers on purpose, and GitHub Pages does not let us set custom headers. The point of the report is to make those choices visible, not to push every score to 100. It cost <strong>$0.1184</strong>: one domain, 15 repos, 11 findings.</p>
+
+<h2>Passive by design</h2>
+<ul>
+<li>No port scans, logins, exploits, fuzzing or brute forcing. Only GET requests to public URLs, the public GitHub API and DNS lookups.</li>
+<li>robots.txt is checked for every website request, including the well-known-file checks; the full path list is in the <a href="https://github.com/fairquery/ai-exposure-scanner">README</a>.</li>
+<li>Honest user agent with a contact address, one request at a time per host, and a 403 or 429 stops all requests to that host for the run.</li>
+<li>Private and internal addresses are refused (SSRF protection, ports 80 and 443 only).</li>
+<li>Without the authorization checkbox the run stops before contacting any target and nothing is charged.</li>
+</ul>
+
+<h2>What it costs, compared with security platforms</h2>
+<table><tr><th>Option</th><th>Price</th><th>Shape</th></tr>
+<tr><td>GitGuardian</td><td>Free up to 25 developers, then $18 per active developer per month</td><td>Continuous secret monitoring, including private code</td></tr>
+<tr><td>UpGuard BreachSight</td><td>$250&ndash;$2,000 per month by company size</td><td>Continuous attack-surface monitoring</td></tr>
+<tr><td>Fairquery AI Exposure Scanner</td><td>&asymp; $0.05 for one domain, &asymp; $0.12 for a domain plus 15 repos</td><td>On-demand passive snapshot of public exposure, pay per event, no contract</td></tr>
+</table>
+<p>Vendor prices from their pricing pages as of 2026-10-18. These platforms do much more: continuous monitoring, private repositories, alerting and remediation workflows. This Actor doesn't replace them. It is a cheap snapshot for small teams that want to check their public footprint once, or on a schedule.</p>
+
+<h2>FAQ</h2>
+{{FAQ}}
+
+<div class="note"><p><strong>Limitations.</strong> A clean report is not proof of safety, not a penetration test and not a compliance certification. It covers only what was public and checked at scan time. Secret detection is heuristic: it can miss formats it has no rule for, files outside the 40 candidates per repo and anything in git history, and it can flag harmless strings, so verify every finding. Only public repos and the homepage are read. Fairquery is not affiliated with GitHub, GitGuardian, UpGuard or any AI company mentioned.</p></div>
+<p>Run it: <a href="https://apify.com/fairquery/ai-exposure-scanner">Apify Store</a> &middot; Source: <a href="https://github.com/fairquery/ai-exposure-scanner">GitHub (MIT)</a> &middot; <a href="/tools/">all Fairquery tools</a></p>

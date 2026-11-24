@@ -1,0 +1,163 @@
+{
+ "schema_version": "1.0.0",
+ "scanned_at": "2026-10-18T03:07:16.173Z",
+ "status": "ok",
+ "authorized": true,
+ "overall_score": 65,
+ "grade": "D",
+ "category_scores": {
+  "secrets": 100,
+  "exposed_files": 100,
+  "ai_policy": 92,
+  "data_exposure": 97,
+  "headers": 92,
+  "email_auth": 84
+ },
+ "findings_total": 6,
+ "findings_charged": 6,
+ "findings_by_severity": {
+  "info": 1,
+  "low": 1,
+  "medium": 4,
+  "high": 0,
+  "critical": 0
+ },
+ "domains": [
+  {
+   "domain": "fairquery.github.io",
+   "reachable": true,
+   "findings": 6,
+   "ai_policy": {
+    "robots_present": true,
+    "ai_txt": false,
+    "llms_txt": true,
+    "tdm_noai_meta": false,
+    "bots": [
+     {
+      "ua": "GPTBot",
+      "vendor": "OpenAI",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "purpose": "search",
+      "allowed": true
+     },
+     {
+      "ua": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "purpose": "search",
+      "allowed": true
+     },
+     {
+      "ua": "ClaudeBot",
+      "vendor": "Anthropic",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "Claude-Web",
+      "vendor": "Anthropic",
+      "purpose": "search",
+      "allowed": true
+     },
+     {
+      "ua": "anthropic-ai",
+      "vendor": "Anthropic",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "Google-Extended",
+      "vendor": "Google",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "GoogleOther",
+      "vendor": "Google",
+      "purpose": "both",
+      "allowed": true
+     },
+     {
+      "ua": "Applebot-Extended",
+      "vendor": "Apple",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "Bytespider",
+      "vendor": "ByteDance",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "CCBot",
+      "vendor": "Common Crawl",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "PerplexityBot",
+      "vendor": "Perplexity",
+      "purpose": "search",
+      "allowed": true
+     },
+     {
+      "ua": "Perplexity-User",
+      "vendor": "Perplexity",
+      "purpose": "search",
+      "allowed": true
+     },
+     {
+      "ua": "Amazonbot",
+      "vendor": "Amazon",
+      "purpose": "both",
+      "allowed": true
+     },
+     {
+      "ua": "Meta-ExternalAgent",
+      "vendor": "Meta",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "cohere-ai",
+      "vendor": "Cohere",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "Diffbot",
+      "vendor": "Diffbot",
+      "purpose": "train",
+      "allowed": true
+     },
+     {
+      "ua": "Timpibot",
+      "vendor": "Timpi",
+      "purpose": "train",
+      "allowed": true
+     }
+    ]
+   },
+   "email_auth": {
+    "spf": null,
+    "dmarc": null
+   },
+   "notes": []
+  }
+ ],
+ "github_orgs": [],
+ "requests": 21,
+ "bytes_downloaded": 131957,
+ "events": {
+  "domain-scanned": 1,
+  "finding-reported": 6
+ },
+ "event_charges_usd_at_list_price": 0.0504,
+ "disclaimer": "Passive public-footprint scan. Not a penetration test and not a guarantee that the target is secure. No \"AI-safe\" certification is implied.",
+ "duration_secs": 40.9
+}

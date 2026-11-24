@@ -1,0 +1,1 @@
+{ "authorizedToScan": true, "githubOrgs": ["fairquery"], "checks": ["secrets"], "maxRepos": 50, "minSeverity": "info" }

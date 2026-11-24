@@ -1,0 +1,9 @@
+node_modules/
+dist/
+storage/
+.env
+*.log
+test-runs/*/raw
+
+research/store-raw-*
+test/fixtures/real

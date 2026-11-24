@@ -1,0 +1,1 @@
+{ "authorizedToScan": true, "domains": ["fairquery.github.io"], "checks": ["exposed_files","ai_policy","data_exposure","headers","email_auth"], "minSeverity": "info" }

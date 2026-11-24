@@ -1,0 +1,43 @@
+{
+ "schema_version": "1.0.0",
+ "scanned_at": "2026-10-18T03:07:15.523Z",
+ "status": "ok",
+ "authorized": true,
+ "overall_score": 96,
+ "grade": "A",
+ "category_scores": {
+  "secrets": 96,
+  "exposed_files": 100,
+  "ai_policy": 100,
+  "data_exposure": 100,
+  "headers": 100,
+  "email_auth": 100
+ },
+ "findings_total": 5,
+ "findings_charged": 5,
+ "findings_by_severity": {
+  "info": 0,
+  "low": 5,
+  "medium": 0,
+  "high": 0,
+  "critical": 0
+ },
+ "domains": [],
+ "github_orgs": [
+  {
+   "org": "fairquery",
+   "repos_found": 13,
+   "repos_scanned": 13,
+   "findings": 5
+  }
+ ],
+ "requests": 344,
+ "bytes_downloaded": 2621782,
+ "events": {
+  "repo-scanned": 13,
+  "finding-reported": 5
+ },
+ "event_charges_usd_at_list_price": 0.0602,
+ "disclaimer": "Passive public-footprint scan. Not a penetration test and not a guarantee that the target is secure. No \"AI-safe\" certification is implied.",
+ "duration_secs": 82.9
+}

@@ -1,0 +1,3 @@
+APP_KEY=base64:abcd
+DB_PASSWORD=hunter2
+SECRET=abc

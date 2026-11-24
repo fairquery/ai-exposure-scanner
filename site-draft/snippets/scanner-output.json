@@ -1,0 +1,65 @@
+{
+  "findings (3 of 11)": [
+    {
+      "category": "ai_policy",
+      "kind": "ai_training_crawlers",
+      "severity": "medium",
+      "title": "13 AI training crawler(s) are allowed by robots.txt",
+      "location": "https://getfairquery.com/robots.txt",
+      "recommendation": "If you do not want your content used for AI model training, add Disallow rules for GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider and similar, and consider a TDM Reservation / noai meta tag. This is a policy signal, not an enforcement mechanism."
+    },
+    {
+      "category": "headers",
+      "kind": "missing_security_headers",
+      "severity": "medium",
+      "title": "5 security header(s) missing",
+      "location": "https://getfairquery.com",
+      "recommendation": "Add HSTS: Strict-Transport-Security: max-age=31536000; includeSubDomains. Add a Content-Security-Policy to limit script/style sources. Add X-Content-Type-Options: nosniff. Add X-Frame-Options: DENY or a CSP frame-ancestors directive to prevent clickjacking. Add a Referrer-Policy (e.g. strict-origin-when-cross-origin)."
+    },
+    {
+      "category": "secrets",
+      "kind": "aws-access-key-id",
+      "severity": "low",
+      "title": "AWS Access Key ID in public repo fairquery/llm-data-guard-pii-secrets",
+      "location": "https://github.com/fairquery/llm-data-guard-pii-secrets/blob/main/.actor/README.md#L66",
+      "evidence": "aws-access-key-id: AK********LE (len 20)",
+      "confidence": "likely_test",
+      "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead."
+    }
+  ],
+  "summary (OUTPUT, abridged)": {
+    "overall_score": 61,
+    "grade": "D",
+    "category_scores": {
+      "secrets": 96,
+      "exposed_files": 100,
+      "ai_policy": 92,
+      "data_exposure": 97,
+      "headers": 92,
+      "email_auth": 84
+    },
+    "findings_total": 11,
+    "findings_by_severity": {
+      "info": 1,
+      "low": 6,
+      "medium": 4,
+      "high": 0,
+      "critical": 0
+    },
+    "events": {
+      "domain-scanned": 1,
+      "finding-reported": 11,
+      "repo-scanned": 15
+    },
+    "event_charges_usd_at_list_price": 0.1184,
+    "duration_secs": 144.6,
+    "github_orgs": [
+      {
+        "org": "fairquery",
+        "repos_found": 15,
+        "repos_scanned": 15,
+        "findings": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+[
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "headers",
+  "kind": "missing_security_headers",
+  "severity": "medium",
+  "title": "4 security header(s) missing",
+  "detail": "The homepage response is missing: content-security-policy, x-content-type-options, x-frame-options, referrer-policy.",
+  "location": "https://fairquery.github.io",
+  "recommendation": "Add a Content-Security-Policy to limit script/style sources. Add X-Content-Type-Options: nosniff. Add X-Frame-Options: DENY or a CSP frame-ancestors directive to prevent clickjacking. Add a Referrer-Policy (e.g. strict-origin-when-cross-origin).",
+  "meta": {
+   "missing": [
+    "content-security-policy",
+    "x-content-type-options",
+    "x-frame-options",
+    "referrer-policy"
+   ],
+   "present": [
+    "strict-transport-security"
+   ],
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "data_exposure",
+  "kind": "emails_on_page",
+  "severity": "low",
+  "title": "1 email address(es) exposed on the homepage",
+  "detail": "1 email(s) are in the page text, including 1 that look personal (not role-based). Public emails are easily harvested by scrapers and AI crawlers for spam/phishing.",
+  "location": "https://fairquery.github.io",
+  "evidence": "[private address removed 2026-10-21]",
+  "recommendation": "Use contact forms or role-based addresses where possible; obfuscate or avoid publishing personal emails in page source.",
+  "meta": {
+   "email_count": 1,
+   "personal_like": 1,
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "ai_policy",
+  "kind": "ai_training_crawlers",
+  "severity": "medium",
+  "title": "13 AI training crawler(s) are allowed by robots.txt",
+  "detail": "robots.txt is present. Training-capable bots currently allowed: GPTBot, ClaudeBot, anthropic-ai, Google-Extended, GoogleOther, Applebot-Extended, Bytespider, CCBot, Amazonbot, Meta-ExternalAgent, cohere-ai, Diffbot, Timpibot.",
+  "location": "https://fairquery.github.io/robots.txt",
+  "recommendation": "If you do not want your content used for AI model training, add Disallow rules for GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider and similar, and consider a TDM Reservation / noai meta tag. This is a policy signal, not an enforcement mechanism.",
+  "meta": {
+   "allowed_trainers": [
+    "GPTBot",
+    "ClaudeBot",
+    "anthropic-ai",
+    "Google-Extended",
+    "GoogleOther",
+    "Applebot-Extended",
+    "Bytespider",
+    "CCBot",
+    "Amazonbot",
+    "Meta-ExternalAgent",
+    "cohere-ai",
+    "Diffbot",
+    "Timpibot"
+   ],
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "ai_policy",
+  "kind": "no_tdm_reservation",
+  "severity": "info",
+  "title": "No TDM/noai signal on the homepage",
+  "detail": "The homepage has no noai/noimageai meta tag or TDM-Reservation signal. These express a preference against text-and-data-mining; they are advisory.",
+  "location": "https://fairquery.github.io",
+  "recommendation": "Optional: add a TDM Reservation header/meta or a noai meta tag if you want to signal opt-out of AI mining.",
+  "meta": {
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "email_auth",
+  "kind": "spf_missing",
+  "severity": "medium",
+  "title": "No SPF record",
+  "detail": "fairquery.github.io has no v=spf1 TXT record, so receivers cannot tell which servers may send mail as this domain. This eases spoofing.",
+  "location": "TXT fairquery.github.io",
+  "recommendation": "Publish an SPF record listing your sending servers and end it with -all (or ~all).",
+  "meta": {
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "email_auth",
+  "kind": "dmarc_missing",
+  "severity": "medium",
+  "title": "No DMARC record",
+  "detail": "fairquery.github.io has no _dmarc TXT record, so there is no policy telling receivers what to do with spoofed mail.",
+  "location": "TXT _dmarc.fairquery.github.io",
+  "recommendation": "Publish a DMARC record, starting at p=none with rua reporting and tightening to p=quarantine or p=reject.",
+  "meta": {
+   "domain": "fairquery.github.io"
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery-agent-trust-mcp",
+  "detail": "A string matching AWS Access Key ID is committed at src/server.ts:64. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery-agent-trust-mcp/blob/main/src/server.ts#L64",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery-agent-trust-mcp",
+   "path": "src/server.ts",
+   "line": 64
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery-agent-trust-mcp",
+  "detail": "A string matching AWS Access Key ID is committed at src/server.ts:139. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery-agent-trust-mcp/blob/main/src/server.ts#L139",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery-agent-trust-mcp",
+   "path": "src/server.ts",
+   "line": 139
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery-agent-trust-mcp",
+  "detail": "A string matching AWS Access Key ID is committed at src/server.ts:206. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery-agent-trust-mcp/blob/main/src/server.ts#L206",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery-agent-trust-mcp",
+   "path": "src/server.ts",
+   "line": 206
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery.github.io",
+  "detail": "A string matching AWS Access Key ID is committed at llms-full.txt:1774. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery.github.io/blob/main/llms-full.txt#L1774",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery.github.io",
+   "path": "llms-full.txt",
+   "line": 1774
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery.github.io",
+  "detail": "A string matching AWS Access Key ID is committed at llms-full.txt:1797. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery.github.io/blob/main/llms-full.txt#L1797",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery.github.io",
+   "path": "llms-full.txt",
+   "line": 1797
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery.github.io",
+  "detail": "A string matching AWS Access Key ID is committed at llms-full.txt:1902. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery.github.io/blob/main/llms-full.txt#L1902",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery.github.io",
+   "path": "llms-full.txt",
+   "line": 1902
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery.github.io",
+  "detail": "A string matching AWS Access Key ID is committed at llms-full.txt:2651. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery.github.io/blob/main/llms-full.txt#L2651",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery.github.io",
+   "path": "llms-full.txt",
+   "line": 2651
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery.github.io",
+  "detail": "A string matching AWS Access Key ID is committed at llms-full.txt:2662. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery.github.io/blob/main/llms-full.txt#L2662",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery.github.io",
+   "path": "llms-full.txt",
+   "line": 2662
+  }
+ },
+ {
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-10-18T02:56:50.125Z",
+  "type": "finding",
+  "category": "secrets",
+  "kind": "aws-access-key-id",
+  "severity": "low",
+  "title": "AWS Access Key ID in public repo fairquery/fairquery.github.io",
+  "detail": "A string matching AWS Access Key ID is committed at src/snippets/redact-output.json:9. It looks like a test/placeholder value. The value is shown redacted only.",
+  "location": "https://github.com/fairquery/fairquery.github.io/blob/main/src/snippets/redact-output.json#L9",
+  "evidence": "aws-access-key-id: AK********LE (len 20)",
+  "recommendation": "Revoke/rotate the credential if real, remove it from the code, purge it from git history (e.g. git filter-repo), and load secrets from environment variables or a secrets manager instead.",
+  "confidence": "likely_test",
+  "meta": {
+   "repo": "fairquery/fairquery.github.io",
+   "path": "src/snippets/redact-output.json",
+   "line": 9
+  }
+ }
+]

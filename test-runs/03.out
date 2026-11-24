@@ -1,0 +1,3 @@
+run 03-domain-only J1TRlhrcDB0ffuugz
+{"run_id": "J1TRlhrcDB0ffuugz", "status": "SUCCEEDED", "usage_usd": 0.00036331442107425803, "compute_units": 0.006171944444444444, "run_time_secs": 44.438}
+{"status": "ok", "overall_score": 65, "grade": "D", "findings_total": 6, "findings_by_severity": {"info": 1, "low": 1, "medium": 4, "high": 0, "critical": 0}, "requests": 21, "event_charges_usd_at_list_price": 0.0504, "duration_secs": 40.9}

@@ -1,0 +1,19 @@
+{
+ "authorizedToScan": true,
+ "domains": [
+  "fairquery.github.io"
+ ],
+ "githubOrgs": [
+  "fairquery"
+ ],
+ "checks": [
+  "secrets",
+  "exposed_files",
+  "ai_policy",
+  "data_exposure",
+  "headers",
+  "email_auth"
+ ],
+ "maxRepos": 50,
+ "minSeverity": "info"
+}
